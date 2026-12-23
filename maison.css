@@ -44,7 +44,9 @@ details[open] summary:after{content:"−"}
 small{grid-column:1;font:400 .93rem/1.6 system-ui;color:#65534b}
 details p{font-size:1rem}
 #massages .split,footer .split{align-items:start}
-.gallery{display:grid;grid-template-columns:1fr 1.5fr;gap:2vw;align-items:center;margin-top:35px}
+.gallery{display:grid;grid-template-columns:8fr 15fr;gap:clamp(16px,2vw,30px);align-items:start;margin-top:35px}
+.insta{display:flex;align-items:center;gap:12px;width:fit-content;margin:20px auto 0;min-height:48px;color:var(--wine);font-weight:550;font-size:1rem}
+.insta svg{flex:none}
 .gallery img{aspect-ratio:3/2}
 .gallery picture img{aspect-ratio:4/5}
 #seance{padding-top:0}

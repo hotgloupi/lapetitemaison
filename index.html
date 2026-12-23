@@ -1,587 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>La Petite Maison — Massages bien-être</title>
-    <meta
-      name="description"
-      content="La Petite Maison, salon de massage bien-être. Massages californien, thaï, balinais et sur mesure."
-    />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        --bg: #ffffff;
-        --bg-soft: #f5f5f5;
-        --text: #1f1f1f;
-        --muted: #6f6f6f;
-        --line: #e6e6e6;
-        --accent: #5a5a5a;
-        --accent-dark: #3f3f3f;
-        --card: #ffffff;
-        --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-        --radius: 20px;
-        --container: 1120px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: var(--text);
-        background: var(--bg);
-        line-height: 1.6;
-      }
-
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .container {
-        width: min(calc(100% - 32px), var(--container));
-        margin: 0 auto;
-      }
-
-      .section {
-        padding: 72px 0;
-      }
-
-      .eyebrow {
-        display: inline-block;
-        font-size: 0.85rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent-dark);
-        margin-bottom: 14px;
-      }
-
-      h1, h2, h3 {
-        margin: 0 0 16px;
-        line-height: 1.15;
-        font-family: "Cormorant", "Times New Roman", serif;
-      }
-
-      h1 {
-        font-size: clamp(2.5rem, 5vw, 4.8rem);
-      }
-
-      h2 {
-        font-size: clamp(2rem, 4vw, 3rem);
-      }
-
-      h3 {
-        font-size: 1.3rem;
-      }
-
-      p {
-        margin: 0 0 16px;
-        color: var(--muted);
-      }
-
-      .btn-row {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-top: 28px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 48px;
-        padding: 0 20px;
-        border-radius: 999px;
-        font-weight: 600;
-        border: 1px solid transparent;
-        transition: 0.2s ease;
-      }
-
-      .btn-primary {
-        background: var(--accent);
-        color: white;
-      }
-
-      .btn-primary:hover {
-        background: var(--accent-dark);
-      }
-
-      .btn-secondary {
-        border-color: var(--line);
-        background: transparent;
-      }
-
-      .btn-secondary:hover {
-        background: var(--bg-soft);
-      }
-
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        backdrop-filter: blur(12px);
-        background: rgba(246, 241, 234, 0.84);
-        border-bottom: 1px solid rgba(138, 106, 82, 0.08);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        min-height: 72px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 700;
-        font-family: "Cormorant", "Times New Roman", serif;
-        font-size: 2rem;
-      }
-
-
-      .brand-mark {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        background: var(--card);
-        border: 1px solid var(--line);
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        box-shadow: var(--shadow);
-      }
-
-      .brand-mark img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 22px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 0.96rem;
-      }
-
-      .hero {
-        padding: 56px 0 48px;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        //background: url('images/logo.png') top left / 70% no-repeat;
-        opacity: 0.1;
-        pointer-events: none;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 36px;
-        align-items: center;
-      }
-
-      .hero-card,
-      .card,
-      .photo-block {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-      }
-
-      .hero-copy {
-        padding: 24px 0;
-      }
-
-      .hero-copy p {
-        max-width: 620px;
-        font-size: 1.08rem;
-      }
-
-      .hero-visual {
-        padding: 18px;
-      }
-
-      .hero-visual img {
-        aspect-ratio: 4 / 5;
-        object-fit: cover;
-        border-radius: 16px;
-      }
-
-      .hero-note {
-        margin-top: 14px;
-        font-size: 0.95rem;
-      }
-
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-      }
-
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-
-      .card {
-        padding: 26px;
-      }
-
-      .services .card p:last-child,
-      .about .card p:last-child {
-        margin-bottom: 0;
-      }
-
-      .pricing-card {
-        padding: 30px;
-      }
-
-      .price {
-        font-size: 2rem;
-        color: var(--text);
-        font-family: Georgia, "Times New Roman", serif;
-        margin-bottom: 6px;
-      }
-
-      .photo-grid {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 18px;
-        align-items: start;
-      }
-
-      .photo-column {
-        display: grid;
-        gap: 18px;
-        min-width: 0;
-      }
-
-      .photo-block {
-        overflow: hidden;
-      }
-
-      .photo-block img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-      }
-
-      .quote {
-        font-size: 1.15rem;
-        color: var(--text);
-      }
-
-      .contact-box {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-
-      .contact-list {
-        display: grid;
-        gap: 14px;
-        color: var(--muted);
-      }
-
-      .contact-item strong {
-        display: block;
-        color: var(--text);
-        margin-bottom: 4px;
-      }
-
-      footer {
-        padding: 32px 0 56px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .divider {
-        height: 1px;
-        background: var(--line);
-        margin: 0 0 24px;
-      }
-
-      @media (max-width: 960px) {
-        .hero-grid,
-        .grid-3,
-        .grid-2,
-        .contact-box,
-        .photo-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        .hero {
-          padding-top: 28px;
-        }
-
-        .section {
-          padding: 56px 0;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a class="brand" href="#top">
-          <div class="brand-mark">
-            <img src="images/logo.jpg" alt="Logo La Petite Maison" />
-          </div>
-          <span>La Petite Maison</span>
-        </a>
-        <nav class="nav-links">
-          <a href="#lieu">Le lieu</a>
-          <a href="#massages">Massages</a>
-          <a href="#apropos">À propos</a>
-          <a href="#contact">Contact</a>
-          <a class="btn btn-primary" href="#contact">Réserver</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="eyebrow">Salon de massage bien-être</span>
-            <h1>Des massages professionnels dans un cadre calme et soigné.</h1>
-            <p>
-              Raphaël vous accueille à La Petite Maison, à Montreuil, pour des massages bien-être réalisés avec attention, précision et simplicité.
-              Une approche sobre, centrée sur la qualité du soin, le confort et l'écoute de vos besoins.
-            </p>
-            
-            <p class="hero-note">
-              Californien, thaï, balinais, suédois, Lomi Lomi, réflexologie plantaire thaï et massages sur mesure.
-            </p>
-          </div>
-
-          <div class="hero-card hero-visual">
-            <img src="images/logo.png" alt="Photo du salon La Petite Maison" />
-          </div>
-        </div>
-      </section>
-
-      <section class="section about">
-        <div class="container grid-3">
-          <div class="card">
-            <h3>Des massages adaptés</h3>
-            <p>
-              Chaque séance s'ajuste à votre état du jour, à vos tensions, à votre énergie et à vos préférences.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Un cadre intime</h3>
-            <p>
-              Un lieu à taille humaine, pensé pour ralentir, respirer et se déposer loin du rythme quotidien.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Une approche claire</h3>
-            <p>
-              Des soins bien-être accessibles, professionnels et chaleureux, avec une esthétique sobre et naturelle.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="lieu">
-        <div class="container">
-          <span class="eyebrow">Le lieu</span>
-          <h2>Un espace simple et chaleureux</h2>
-          <div class="photo-grid" style="margin-top: 28px;">
-            <div class="photo-column">
-              <div class="photo-block">
-                <img src="images/salon-1.jpg" alt="Table de massage dans le salon La Petite Maison" width="1200" height="800" loading="lazy" />
-              </div>
-              <div class="photo-block">
-                <img src="images/salon-3.jpg" alt="Huiles et accessoires de massage à La Petite Maison" width="1200" height="800" loading="lazy" />
-              </div>
-              <div class="photo-block">
-                <img src="images/modele1.jpg" alt="Photo du salon La Petite Maison" loading="lazy" />
-              </div>
-            </div>
-            <div class="photo-column">
-              <div class="photo-block">
-                <img src="images/raphael-6-1.jpg" alt="Raphaël, praticien en massage bien-être à La Petite Maison" width="1200" height="1500" loading="lazy" />
-              </div>
-              <div class="photo-block">
-                <img src="images/salon-2.jpg" alt="Table de massage près de la fenêtre, à La Petite Maison" width="1200" height="1500" loading="lazy" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section services" id="massages">
-        <div class="container">
-          <span class="eyebrow">Les massages</span>
-          <h2>Des techniques classiques, une séance pensée pour vous.</h2>
-          <p>
-            Vous pouvez choisir un style précis ou simplement venir avec votre besoin du moment pour un massage sur mesure.
-          </p>
-          <div class="grid-2" style="margin-top: 28px;">
-            <div class="card">
-              <h3>Massage californien</h3>
-              <p>
-                Massage enveloppant et progressif, axé sur le relâchement général. Il convient particulièrement aux personnes qui recherchent une séance fluide, calme et profondément relaxante.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Massage thaï</h3>
-              <p>
-                Travail plus rythmé, associant pressions, étirements et mobilisations. Adapté pour améliorer la circulation, délier le corps et retrouver de l'amplitude.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Massage balinais</h3>
-              <p>
-                Soin complet mêlant profondeur, tonicité et détente. Il permet de dénouer les tensions tout en conservant une sensation de fluidité et d'équilibre.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Massage suédois</h3>
-              <p>
-                Massage structuré, orienté sur les muscles et la récupération corporelle. Recommandé pour les tensions installées, la fatigue physique ou après un effort soutenu.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Lomi Lomi</h3>
-              <p>
-                Massage ample et continu, réalisé avec des mouvements longs et enveloppants. Il favorise une détente profonde et une sensation de relâchement global.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Réflexologie plantaire thaï</h3>
-              <p>
-                Travail ciblé sur les pieds et les zones réflexes, combinant pressions et stimulation. Idéal pour procurer une détente rapide, alléger les jambes et recentrer les appuis.
-              </p>
-            </div>
-            <div class="card">
-              <h3>Massage sur mesure</h3>
-              <p>
-                Une séance construite à partir de plusieurs techniques, en fonction de votre état du jour, des zones à privilégier et de l'intensité recherchée.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="apropos">
-        <div class="container grid-2">
-          <div>
-            <span class="eyebrow">À propos</span>
-            <h2>Une approche adaptée, centrée sur le besoin réel</h2>
-            <p>
-Formé à l’école Azenday et issu d’une reconversion, je pratique le massage depuis une dizaine d’années. Mon approche repose sur une base technique solide et une adaptation précise à chaque personne.
-             </p>
-             <p>
-Chaque séance est construite en fonction de votre état du moment : tensions musculaires, fatigue, besoin de récupération ou recherche de relâchement. L’objectif est simple — proposer un massage cohérent, utile et ajusté, plutôt qu’un protocole standard.            </p>
-            </p>
-          </div>
-          <div class="card">
-            <p class="quote">
-              "Je vous accueille dans un espace calme, lumineux et à taille humaine. L’approche est volontairement sobre, sans dimension rituelle ou symbolique, avec une attention portée à la qualité du geste et à l’efficacité du soin."
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="tarifs">
-        <div class="container">
-          <span class="eyebrow">Tarifs</span>
-          <div class="grid-3" style="margin-top: 28px;">
-            <div class="card pricing-card">
-              <div class="price">70 € / 60 min</div>
-            </div>
-            <div class="card pricing-card">
-              <div class="price">100 € / 90 min</div>
-            </div>
-
-            <div class="card pricing-card">
-              <div class="price">Carte cadeau</div>
-              <p align="right">Contactez moi!</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="contact">
-        <div class="container contact-box">
-          <div>
-            <span class="eyebrow">Contact & réservation</span>
-            <h2>Prendre rendez-vous</h2>
-            <p>
-              Vous pouvez me réserver par WhatsApp ou Instagram, ou me téléphoner pour toute question ou demande de renseignement.
-            </p>
-
-          </div>
-          <div class="card">
-            <div class="contact-list">
-              <div class="contact-item">
-                <strong>Adresse</strong>
-                <a href="https://maps.app.goo.gl/XLJrqMPyY1cSbVk67" target="_blank">61 rue Désiré Chevalier, 93100 Montreuil</a>
-              </div>
-              <div class="contact-item">
-                <strong>Horaires</strong>
-                09:00 - 18:00 du lundi au vendredi
-              </div>
-              <div class="contact-item">
-                <strong>Téléphone</strong>
-                <a href="tel:+33631392298">06 31 39 22 98</a>
-              </div>
-              <div class="contact-item">
-                <strong>Réservation</strong>
-                <a class="btn btn-primary" href="https://wa.me/631392298" target="_blank">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px;">
-                    <path d="M20.52 3.48A11.8 11.8 0 0012.02 0C5.38 0 .02 5.36.02 12c0 2.12.56 4.2 1.62 6.03L0 24l6.14-1.6A11.94 11.94 0 0012.02 24c6.64 0 12-5.36 12-12 0-3.2-1.25-6.21-3.5-8.52zM12.02 21.8c-1.9 0-3.75-.5-5.36-1.44l-.38-.22-3.64.95.97-3.54-.25-.37a9.7 9.7 0 01-1.52-5.18c0-5.36 4.36-9.72 9.72-9.72 2.6 0 5.04 1.01 6.87 2.85a9.65 9.65 0 012.85 6.87c0 5.36-4.36 9.72-9.72 9.72zm5.33-7.3c-.29-.14-1.72-.85-1.99-.94-.27-.1-.47-.14-.66.14-.19.29-.76.94-.93 1.13-.17.19-.34.21-.63.07-.29-.14-1.23-.45-2.35-1.43-.87-.77-1.46-1.72-1.63-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.66-1.6-.91-2.2-.24-.58-.48-.5-.66-.5h-.56c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.44 0 1.44 1.02 2.84 1.16 3.04.14.19 2 3.05 4.84 4.27.68.29 1.21.46 1.63.59.68.22 1.3.19 1.79.11.55-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33z"/>n   
-                  </svg>WhatsApp
-                </a>
-                <a class="btn btn-secondary" href="https://ig.me/m/lapetitemaison.spa" target="_blank">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right:8px;">n      <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm10 2c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3h10zm-5 3.2A4.8 4.8 0 007.2 12 4.8 4.8 0 0012 16.8 4.8 4.8 0 0016.8 12 4.8 4.8 0 0012 7.2zm0 2A2.8 2.8 0 0114.8 12 2.8 2.8 0 0112 14.8 2.8 2.8 0 019.2 12 2.8 2.8 0 0112 9.2zm4.8-3.35a1.15 1.15 0 100 2.3 1.15 1.15 0 000-2.3z"/>
-                  </svg>Instagram
-                </a>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <div class="divider"></div>
-        <p>© La Petite Maison — Massage bien-être</p>
-      </div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massage à Montreuil – La Petite Maison</title>
+<meta name="description" content="Massages bien-être sur mesure à Montreuil avec Raphaël. Californien, thaï, balinais, suédois, Lomi Lomi et réflexologie plantaire. 60 min à 70 € ou 90 min à 100 €.">
+<link rel="canonical" href="https://lapetitemaison.spa/">
+<link rel="icon" href="images/logo.webp">
+<meta name="theme-color" content="#faf7f2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Massage à Montreuil – La Petite Maison">
+<meta property="og:description" content="Massages bien-être sur mesure à Montreuil avec Raphaël. Californien, thaï, balinais, suédois, Lomi Lomi et réflexologie plantaire. 60 min à 70 € ou 90 min à 100 €.">
+<meta property="og:url" content="https://lapetitemaison.spa/">
+<meta property="og:image" content="https://lapetitemaison.spa/images/salon-1.jpg">
+<meta property="og:image:alt" content="La table de massage à La Petite Maison">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&amp;display=swap">
+<link rel="stylesheet" href="maison.css">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org","@type":"HealthAndBeautyBusiness",
+ "name":"La Petite Maison","url":"https://lapetitemaison.spa/",
+ "image":"https://lapetitemaison.spa/images/salon-1.jpg",
+ "telephone":"+33631392298","priceRange":"70 € – 100 €",
+ "address":{"@type":"PostalAddress","streetAddress":"61 rue Désiré Chevalier","postalCode":"93100","addressLocality":"Montreuil","addressCountry":"FR"},
+ "openingHours":"Mo-Fr 09:00-18:00",
+ "sameAs":["https://www.instagram.com/lapetitemaison.spa/"]
+}
+</script>
+</head>
+<body id="top">
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><img src="images/logo.webp" width="180" height="270" alt="">La Petite Maison</a>
+  <nav aria-label="Navigation principale"><a href="#apropos">Raphaël</a><a href="#massages">Massages</a><a href="#lieu">Le lieu</a><a href="#seance">La séance</a><a href="#tarifs">Tarifs &amp; cadeaux</a><a class="btn" href="#contact">Réserver</a></nav>
+  <details class="mobile"><summary>Menu</summary><div><a href="#apropos">Raphaël</a><a href="#massages">Massages</a><a href="#lieu">Le lieu</a><a href="#seance">La séance</a><a href="#tarifs">Tarifs &amp; cadeaux</a><a href="#contact">Contact &amp; accès</a></div></details>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="wrap split">
+  <div>
+   <span class="tag">Massage bien-être à Montreuil</span>
+   <h1>Un massage<br><em>à votre rythme.</em></h1>
+   <p>Je suis Raphaël. Je vous accueille dans une petite maison au calme, à Montreuil, pour un massage sur mesure.</p>
+   <div class="rates"><span>60 min · <strong>70 €</strong></span><span>90 min · <strong>100 €</strong></span></div>
+   <div class="actions"><a class="btn" href="#contact">Prendre rendez-vous</a><a href="#massages">Découvrir les massages ↓</a></div>
+  </div>
+  <picture>
+   <source media="(max-width:800px)" srcset="images/fenetre.webp 720w, images/salon-2.webp 1040w" sizes="100vw">
+   <img src="images/salon-1.webp" width="1200" height="800" fetchpriority="high" alt="La table de massage, le linge et les fleurs séchées du salon">
+  </picture>
+ </div>
+</section>
+<section class="linen" id="apropos">
+ <div class="wrap split bio">
+  <img loading="lazy" src="images/portrait.webp" width="640" height="800" alt="Raphaël, praticien en massage bien-être">
+  <div><span class="tag">Votre praticien</span>
+   <h2>Bonjour, je suis Raphaël.</h2>
+   <p>J’ai travaillé dans l’informatique avant de me reconvertir. Formé à l’école Azenday, je pratique le massage depuis une dizaine d’années.</p>
+   <p>J’aime prendre le temps de comprendre ce qui vous ferait du bien. Parfois, c’est un travail précis sur les épaules. D’autres fois, c’est une heure de silence, avec des gestes lents et enveloppants.</p>
+   <p>Tous les corps sont les bienvenus ici, quels que soient votre morphologie, votre genre ou votre orientation sexuelle.</p>
+   <a href="#seance">Comment se passe la première séance ?</a>
+  </div>
+ </div>
+</section>
+<section id="massages">
+ <div class="wrap split">
+  <div><span class="tag">Les massages</span>
+   <h2>De quoi avez-vous <em>envie aujourd’hui ?</em></h2>
+   <p><strong>Le massage sur mesure</strong> associe plusieurs techniques. Vous pouvez choisir simplement la durée et décider du reste avec moi le jour du rendez-vous.</p>
+   <a href="#tarifs">Voir les tarifs et les cartes cadeaux</a>
+  </div>
+  <div>
+   <details><summary>Ralentir et déconnecter<small>Californien · Lomi Lomi</small></summary><p>Le <strong>californien</strong> commence en douceur, avec de longs mouvements qui enveloppent le corps. En <strong>Lomi Lomi</strong>, les gestes amples se succèdent dans un rythme continu.</p></details>
+   <details><summary>Relâcher les tensions<small>Suédois · Balinais</small></summary><p>Le massage <strong>suédois</strong> permet de s’attarder sur des muscles précis, par exemple après le sport. Le <strong>balinais</strong> alterne pressions profondes et gestes plus fluides sur l’ensemble du corps.</p></details>
+   <details><summary>S’étirer en douceur<small>Thaï</small></summary><p>Le massage <strong>thaï</strong> associe des pressions et des étirements guidés. Nous ajustons ensemble l’amplitude des mouvements.</p></details>
+   <details><summary>Reposer ses pieds<small>Réflexologie plantaire thaï</small></summary><p>Après une journée debout ou une longue marche, la <strong>réflexologie plantaire thaï</strong> alterne gestes glissés et pressions ciblées sous les pieds.</p></details>
+  </div>
+ </div>
+</section>
+<section id="lieu" class="linen">
+ <div class="wrap">
+  <span class="tag">Le lieu</span>
+  <h2>À l’intérieur de <em>La Petite Maison</em></h2>
+  <div class="gallery">
+   <picture><source media="(max-width:800px)" srcset="images/salon-1.webp"><img src="images/salon-2.webp" width="1040" height="1300" loading="lazy" alt="La table de massage dans la lumière naturelle du salon"></picture>
+   <img src="images/salon-3.webp" width="1200" height="800" loading="lazy" alt="Les huiles de massage et le linge préparés pour la séance">
+  </div>
+ </div>
+</section>
+<section id="seance" class="linen">
+ <div class="wrap split">
+  <img src="images/modele1.webp" width="1200" height="900" loading="lazy" alt="Une personne installée sur la table, le bas du corps couvert d’un drap">
+  <div><span class="tag">La première séance</span>
+   <h2>Prendre ses marques</h2>
+   <p>Avant de commencer, nous parlons de vos envies, des zones à privilégier ou à éviter et de la pression qui vous convient. Vous vous installez ensuite tranquillement.</p>
+   <p>À tout moment, vous pouvez me demander de changer de geste, de faire une pause ou d’arrêter le massage.</p>
+   <details><summary>Quelle tenue prévoir ?</summary><p>Venez dans une tenue confortable. Si vous préférez garder certains vêtements, dites-le-moi avant la séance pour que nous choisissions ensemble les gestes adaptés.</p></details>
+   <details><summary>Est-ce que je peux rester en silence ?</summary><p>Bien sûr. Vous pouvez discuter, profiter du calme ou vous assoupir. Vous pouvez aussi me signaler un inconfort à tout moment.</p></details>
+   <details><summary>Puis-je choisir un massage sur place ?</summary><p>Oui. Pour un premier rendez-vous, indiquez-moi simplement si vous souhaitez une heure ou une heure et demie.</p></details>
+  </div>
+ </div>
+</section>
+<section id="tarifs">
+ <div class="wrap split">
+  <div><span class="tag">Tarifs</span><h2>Votre séance</h2>
+   <div class="price">60 minutes <span>70 €</span></div>
+   <div class="price">90 minutes <span>100 €</span></div>
+   <a href="#contact">Prendre rendez-vous →</a>
+  </div>
+  <div class="gift" id="cadeau"><span class="tag">Carte cadeau</span><h2>Offrir un massage</h2>
+   <p>Offrez une heure de massage à La Petite Maison. La personne qui reçoit la carte choisit son massage avec moi le jour de sa venue.</p>
+   <p>70 € · Carte valable un an</p>
+   <a class="btn" href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20offrir%20une%20carte%20cadeau%20pour%20une%20heure%20de%20massage.%20Comment%20puis-je%20la%20commander%20%3F">Demander une carte sur WhatsApp</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer id="contact">
+ <div class="wrap">
+  <div class="split">
+   <div><span class="tag">Contact</span><h2>Prendre rendez-vous</h2>
+    <p>Indiquez-moi la durée souhaitée et vos disponibilités. Je vous répondrai pour convenir d’un créneau.</p>
+    <p><a class="btn" href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20r%C3%A9server%20un%20massage%20%C3%A0%20La%20Petite%20Maison.%20Quelles%20sont%20vos%20prochaines%20disponibilit%C3%A9s%20%3F">Écrire sur WhatsApp ↗</a></p>
+    <a href="tel:+33631392298">06 31 39 22 98</a> &nbsp; · &nbsp; <a href="https://ig.me/m/lapetitemaison.spa">Instagram</a>
+   </div>
+   <div><span class="tag">Venir au salon</span>
+    <p><strong>La Petite Maison</strong><br>61 rue Désiré Chevalier, 93100 Montreuil<br>Métro 9 · Mairie de Montreuil</p>
+    <p>Du lundi au vendredi de 9 h à 18 h<br>Sur rendez-vous</p>
+    <a href="https://maps.app.goo.gl/XLJrqMPyY1cSbVk67">Voir sur Google Maps ↗</a>
+   </div>
+  </div>
+  <div class="foot"><span>© La Petite Maison · Montreuil</span><a href="#top">Haut de page ↑</a></div>
+ </div>
+</footer>
+<div class="dock"><a href="tel:+33631392298">Appeler</a><a class="btn" href="#contact">Prendre rendez-vous</a></div>
+<script>
+const menu = document.querySelector('.mobile');
+document.addEventListener('click', event => {
+ if (!menu.querySelector('summary').contains(event.target)) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+ if (event.key === 'Escape' && menu.open) {
+  menu.open = false;
+  menu.querySelector('summary').focus();
+ }
+});
+</script>
+</body>
 </html>

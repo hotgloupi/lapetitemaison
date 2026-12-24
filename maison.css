@@ -34,13 +34,15 @@ p{margin:0 0 1.15em;max-width:54ch}
 .rates span+span{border-left:1px solid var(--line);padding-left:22px}
 .linen{background:var(--linen)}
 .bio{max-width:970px;gap:10%}
-.bio img{width:90%;justify-self:center;border-radius:50% 50% 0 0}
+.bio img{width:90%;justify-self:center}
 details:not(.mobile){border-bottom:1px solid var(--line)}
 details:not(.mobile):first-of-type{border-top:1px solid var(--line)}
 summary{display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer;padding:19px 0;gap:2px 15px;font:600 clamp(1.48rem,2vw,1.9rem)/1.15 var(--serif)}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";grid-column:2;grid-row:1 / span 2;color:var(--wine);font:300 1.5rem system-ui}
 details[open] summary:after{content:"−"}
+#massages small{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+.oil{font-size:.84rem;font-weight:650;color:var(--wine);white-space:nowrap}
 small{grid-column:1;font:400 .93rem/1.6 system-ui;color:#65534b}
 details p{font-size:1rem}
 #massages .split,footer .split{align-items:start}

@@ -16,9 +16,9 @@
 <meta property="og:image" content="https://lapetitemaison.spa/images/salon-1.jpg">
 <meta property="og:image:alt" content="La table de massage à La Petite Maison">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&amp;display=swap">
-<link rel="stylesheet" href="maison.css?v=5">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="maison.css?v=6">
+<script src="rendez-vous.js?v=1" defer></script>
 <script type="application/ld+json">
 {
  "@context":"https://schema.org","@type":"HealthAndBeautyBusiness",
@@ -27,6 +27,11 @@
  "telephone":"+33631392298","priceRange":"70 € – 100 €",
  "address":{"@type":"PostalAddress","streetAddress":"61 rue Désiré Chevalier","postalCode":"93100","addressLocality":"Montreuil","addressCountry":"FR"},
  "openingHours":"Mo-Fr 09:00-18:00",
+ "hasMap":"https://maps.app.goo.gl/zeamCozLwPV6zbD38",
+ "makesOffer":[
+  {"@type":"Offer","price":"70","priceCurrency":"EUR","url":"https://lapetitemaison.spa/#tarifs","itemOffered":{"@type":"Service","name":"Massage sur mesure de 60 minutes"}},
+  {"@type":"Offer","price":"100","priceCurrency":"EUR","url":"https://lapetitemaison.spa/#tarifs","itemOffered":{"@type":"Service","name":"Massage sur mesure de 90 minutes"}}
+ ],
  "sameAs":["https://www.instagram.com/lapetitemaison.spa/"]
 }
 </script>
@@ -35,7 +40,7 @@
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top"><img src="images/logo.webp" width="180" height="270" alt="">La Petite Maison</a>
-  <nav aria-label="Navigation principale"><a href="#apropos">Raphaël</a><a href="#massages">Massages</a><a href="#lieu">Le lieu</a><a href="#seance">La séance</a><a href="#tarifs">Tarifs &amp; cadeaux</a><a class="btn" href="#contact">Réserver</a></nav>
+  <nav aria-label="Navigation principale"><a href="#apropos">Raphaël</a><a href="#massages">Massages</a><a href="#lieu">Le lieu</a><a href="#seance">La séance</a><a href="#tarifs">Tarifs &amp; cadeaux</a><a class="btn" href="#contact" data-book>Réserver</a></nav>
   <details class="mobile"><summary>Menu</summary><div><a href="#apropos">Raphaël</a><a href="#massages">Massages</a><a href="#lieu">Le lieu</a><a href="#seance">La séance</a><a href="#tarifs">Tarifs &amp; cadeaux</a><a href="#contact">Contact &amp; accès</a></div></details>
  </div>
 </header>
@@ -47,7 +52,8 @@
    <h1>Un massage<br><em>à votre rythme.</em></h1>
    <p>On vient parfois pour dénouer une tension dans la nuque. Parfois, juste pour le plaisir de fermer les yeux et de se laisser masser.</p>
    <div class="rates"><span>60 min · <strong>70 €</strong></span><span>90 min · <strong>100 €</strong></span></div>
-   <div class="actions"><a class="btn" href="#contact">Prendre rendez-vous</a><a href="#massages">Découvrir les massages ↓</a></div>
+   <p class="choice">Vous pouvez choisir votre massage sur place.</p>
+   <div class="actions"><a class="btn" href="#contact" data-book>Prendre rendez-vous</a><a href="#massages">Découvrir les massages ↓</a></div>
   </div>
   <picture>
    <source media="(max-width:800px)" srcset="images/salon-1.webp">
@@ -58,12 +64,17 @@
 <section class="linen" id="apropos">
  <div class="wrap split bio">
   <img loading="lazy" src="images/raphael-assis.webp" width="800" height="1000" alt="Raphaël, praticien en massage bien-être">
-  <div><span class="tag">Raphaël · Praticien en massage bien-être</span>
+  <div><span class="tag">Raphaël · Praticien en massage</span>
    <h2>Mon <em>approche</em></h2>
    <p>Formé à l’école Azenday, je pratique le massage depuis une dizaine d’années.</p>
    <p>J’aime mêler les techniques au fil d’une même séance. Je peux, par exemple, m’attarder sur une épaule tendue, puis revenir à des gestes plus amples et enveloppants.</p>
    <p>Tous les corps sont les bienvenus ici, quels que soient votre morphologie, votre genre ou votre orientation sexuelle.</p>
    <a href="#seance">Comment se passe la première séance ?</a>
+   <aside class="reviews" id="avis" aria-label="Avis sur Google">
+    <h3>Vos avis sur Google</h3>
+    <p class="score"><strong>4,8 sur 5</strong> · 13 avis <span>au <time datetime="2026-12-24">24 décembre 2026</time></span></p>
+    <a href="https://www.google.com/maps/place/La+Petite+Maison/@48.8584611,2.4103403,14z/data=!4m8!3m7!1s0x47e66dc17a79ecbd:0x4a7e7a94c8771d55!8m2!3d48.8584606!4d2.44638!9m1!1b1!16s%2Fg%2F11nc8rxd73">Lire les avis sur Google&nbsp;<svg class="external" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+   </aside>
   </div>
  </div>
 </section>
@@ -92,7 +103,7 @@
   </div>
   <a class="insta" href="https://www.instagram.com/lapetitemaison.spa/">
    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1.2" fill="currentColor" stroke="none"/></svg>
-   <span>Suivre La Petite Maison sur Instagram ↗</span>
+   <span>La Petite Maison sur Instagram&nbsp;<svg class="external" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
   </a>
  </div>
 </section>
@@ -111,15 +122,34 @@
 </section>
 <section id="tarifs">
  <div class="wrap split">
-  <div><span class="tag">Tarifs</span><h2>Votre séance</h2>
-   <div class="price">60 minutes <span>70 €</span></div>
-   <div class="price">90 minutes <span>100 €</span></div>
-   <a href="#contact">Prendre rendez-vous →</a>
+  <div class="session">
+   <span class="tag">Tarifs</span>
+   <h2>Votre séance</h2>
+   <p>Le tarif est le même pour tous les massages. Les 60 ou 90 minutes correspondent au <strong>temps de massage effectif</strong>. Prévoyez un peu plus de temps pour échanger et vous installer.</p>
+   <a class="price" href="#contact" data-book="60" aria-label="Demander un rendez-vous de 60 minutes à 70 euros">60 minutes <span>70 €</span></a>
+   <a class="price" href="#contact" data-book="90" aria-label="Demander un rendez-vous de 90 minutes à 100 euros">90 minutes <span>100 €</span></a>
+   <a class="btn" href="#contact" data-book>Prendre rendez-vous</a>
   </div>
-  <div class="gift" id="cadeau"><span class="tag">Carte cadeau</span><h2>Offrir un massage</h2>
-   <p>Offrez une heure de massage à La Petite Maison. La personne qui reçoit la carte choisit son massage avec moi le jour de sa venue.</p>
-   <p>70 € · Carte valable un an</p>
-   <a class="btn" href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20offrir%20une%20carte%20cadeau%20pour%20une%20heure%20de%20massage.%20Comment%20puis-je%20la%20commander%20%3F">Demander une carte sur WhatsApp</a>
+  <div class="gift" id="cadeau">
+   <span class="tag">Carte cadeau</span>
+   <h2>Offrir un <em>massage</em></h2>
+   <p>Je vous envoie <strong>par e-mail</strong> une carte au prénom de votre choix, à imprimer ou à transmettre. La personne qui la reçoit choisit son massage sur place.</p>
+   <figure class="voucher" aria-label="Aperçu de la carte cadeau personnalisée">
+    <div aria-hidden="true">
+     <strong>La Petite Maison</strong>
+     <small>Massages &amp; bien-être</small>
+     <img src="images/logo.webp" alt="" width="180" height="270" loading="lazy">
+     <div class="inscription">
+      <b>Carte cadeau</b>
+      <span>Un massage d’une heure</span>
+      <i>Pour Camille</i>
+      <span>Valable un an à compter de la date d’émission.</span>
+     </div>
+     <span>61 rue Désiré Chevalier · 93100 Montreuil<br>lapetitemaison.spa · 06 31 39 22 98</span>
+    </div>
+   </figure>
+   <p><strong>60 min · 70 €</strong> · Valable un an dès l’émission</p>
+   <a class="gift-link" href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20offrir%20une%20heure%20de%20massage%20%2870%20%E2%82%AC%29.%20Comment%20r%C3%A9gler%20la%20carte%20cadeau%20et%20sous%20quel%20d%C3%A9lai%20pourrai-je%20la%20recevoir%20par%20e-mail%20%3F">Demander une carte sur WhatsApp&nbsp;<svg class="external" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
   </div>
  </div>
 </section>
@@ -128,31 +158,43 @@
  <div class="wrap">
   <div class="split">
    <div><span class="tag">Contact</span><h2>Prendre rendez-vous</h2>
-    <p>Indiquez-moi la durée souhaitée et vos disponibilités. Je vous répondrai pour convenir d’un créneau.</p>
-    <p><a class="btn" href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20r%C3%A9server%20un%20massage%20%C3%A0%20La%20Petite%20Maison.%20Quelles%20sont%20vos%20prochaines%20disponibilit%C3%A9s%20%3F">Écrire sur WhatsApp ↗</a></p>
+    <p>Choisissez la durée et proposez-moi vos disponibilités. Je vous répondrai pour confirmer le rendez-vous.</p>
+    <p><a class="btn" data-book href="https://wa.me/33631392298?text=Bonjour%20Rapha%C3%ABl%2C%20j%E2%80%99aimerais%20r%C3%A9server%20un%20massage%20%C3%A0%20La%20Petite%20Maison.%20Je%20suis%20disponible%E2%80%A6">Demander un créneau sur WhatsApp</a></p>
     <a href="tel:+33631392298">06 31 39 22 98</a> &nbsp; · &nbsp; <a href="https://ig.me/m/lapetitemaison.spa">Écrire sur Instagram</a>
    </div>
    <div><span class="tag">Venir au salon</span>
     <p><strong>La Petite Maison</strong><br>61 rue Désiré Chevalier, 93100 Montreuil<br>Métro 9 · Mairie de Montreuil</p>
     <p>Du lundi au vendredi de 9 h à 18 h<br>Sur rendez-vous</p>
-    <a href="https://maps.app.goo.gl/zeamCozLwPV6zbD38">Voir sur Google Maps ↗</a>
+    <a href="https://maps.app.goo.gl/zeamCozLwPV6zbD38">Voir sur Google Maps&nbsp;<svg class="external" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
    </div>
   </div>
-  <div class="foot"><span>© La Petite Maison · Montreuil</span><a href="#top">Haut de page ↑</a></div>
+  <div class="foot"><span>© La Petite Maison · Montreuil</span><a href="mentions-legales.html">Mentions légales et confidentialité</a><a href="#top">Haut de page ↑</a></div>
  </div>
 </footer>
-<div class="dock"><a href="tel:+33631392298">Appeler</a><a class="btn" href="#contact">Prendre rendez-vous</a></div>
-<script>
-const menu = document.querySelector('.mobile');
-document.addEventListener('click', event => {
- if (!menu.querySelector('summary').contains(event.target)) menu.open = false;
-});
-document.addEventListener('keydown', event => {
- if (event.key === 'Escape' && menu.open) {
-  menu.open = false;
-  menu.querySelector('summary').focus();
- }
-});
-</script>
+<div class="dock"><a href="tel:+33631392298">Appeler</a><a class="btn" href="#contact" data-book>Prendre rendez-vous</a></div>
+<dialog id="reserver" aria-labelledby="book-title" aria-describedby="book-hours">
+ <div class="panel">
+  <div class="dialog-bar">
+   <span class="brand"><img src="images/logo.webp" alt="" width="180" height="270">La Petite Maison</span>
+   <button type="button" class="close" autofocus>Fermer <span aria-hidden="true">×</span></button>
+  </div>
+  <form method="dialog" id="booking" autocomplete="off">
+   <h2 id="book-title">Choisir la <em>durée</em></h2>
+   <p id="book-hours">Du lundi au vendredi de 9 h à 18 h</p>
+   <fieldset>
+    <legend class="sr-only">Durée et tarif</legend>
+    <div class="durations">
+     <label><input type="radio" name="duration" value="60" checked> <span>60 min · 70 €</span></label>
+     <label><input type="radio" name="duration" value="90"> <span>90 min · 100 €</span></label>
+    </div>
+   </fieldset>
+   <label for="availability">Vos disponibilités <span>(facultatif)</span></label>
+   <input id="availability" type="text" maxlength="160" placeholder="Ex. mardi après 14 h" enterkeyhint="done">
+   <button class="btn" type="submit">Continuer sur WhatsApp</button>
+   <p class="hint">Vous pourrez relire le message avant l’envoi. Je vous répondrai pour confirmer le créneau.</p>
+   <div class="other"><a class="call" href="tel:+33631392298">Appeler le salon</a><a href="mentions-legales.html#confidentialite">Confidentialité</a></div>
+  </form>
+ </div>
+</dialog>
 </body>
 </html>
